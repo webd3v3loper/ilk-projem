@@ -1,0 +1,9 @@
+# QR Menü - public klasörü
+# İsteğe bağlı: index.php olmadan açılsın
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /cafe-system/public/
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^$ index.php [L]
+</IfModule>
