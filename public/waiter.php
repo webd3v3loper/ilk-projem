@@ -73,10 +73,11 @@ $menuItems = [
         body {
             min-height: 100vh;
             min-height: 100dvh;
-            padding: max(var(--space-2xl), var(--safe-top)) max(var(--space-lg), var(--safe-right)) max(var(--space-2xl), var(--safe-bottom)) max(var(--space-lg), var(--safe-left));
+            padding: max(var(--space-2xl), env(safe-area-inset-top, 0)) max(var(--space-lg), env(safe-area-inset-right, 0)) max(var(--space-2xl), env(safe-area-inset-bottom, 0)) max(var(--space-lg), env(safe-area-inset-left, 0));
             background: var(--bg);
             color: var(--text);
             overflow-x: hidden;
+            box-sizing: border-box;
         }
         .waiter-wrap {
             max-width: 520px;
@@ -204,8 +205,9 @@ $menuItems = [
         }
         @media (max-width: 540px) {
             body {
-                padding-left: max(var(--space-md), var(--safe-left));
-                padding-right: max(var(--space-md), var(--safe-right));
+                padding-left: max(var(--space-md), env(safe-area-inset-left, 0));
+                padding-right: max(var(--space-md), env(safe-area-inset-right, 0));
+                padding-bottom: max(var(--space-2xl), env(safe-area-inset-bottom, 0));
             }
             .waiter-header h1 { font-size: 1.25rem; }
             .waiter-header .user { font-size: 0.85rem; }

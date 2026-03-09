@@ -55,7 +55,7 @@ $currentMonth = (int) date('n');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0a0a0e">
-    <meta http-equiv="refresh" content="15">
+    <meta http-equiv="refresh" content="8">
     <title>Mutfak Paneli – <?= htmlspecialchars(SITE_NAME) ?></title>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="assets/css/theme.css" rel="stylesheet">
@@ -171,7 +171,7 @@ $currentMonth = (int) date('n');
 <?php require_once __DIR__ . '/includes/body_bg.php'; ?>
     <div class="kitchen-wrap theme-panel">
         <h1>Siparişler</h1>
-        <p class="subtitle">Masa numarası ve anlık verilen siparişler · Sayfa 15 saniyede bir yenilenir · <a href="admin.php#faturalar" style="color: var(--accent);">Teslim edilen siparişler faturalara düşer, ödeme için Admin → Faturalar</a></p>
+        <p class="subtitle">Masa numarası ve anlık verilen siparişler · Sayfa 8 saniyede bir yenilenir · <a href="admin.php#faturalar" style="color: var(--accent);">Teslim edilen siparişler faturalara düşer, ödeme için Admin → Faturalar</a></p>
 
         <?php if ($message): ?><div class="alert success"><?= htmlspecialchars($message) ?></div><?php endif; ?>
         <?php if ($error): ?><div class="alert error"><?= htmlspecialchars($error) ?></div><?php endif; ?>

@@ -1,14 +1,19 @@
 <?php
 /**
- * Masaya göre sipariş listesi API – menü sayfasında sipariş durumu anlık güncelleme (polling)
- * GET ?table=3 veya session menu_table kullanır
+ * Masaya göre sipariş listesi API – menü sayfasında sipariş durumu anlık güncelleme (polling).
+ * Erişim: session (token veya garson masa seçimi ile atanmış menu_table) öncelikli; session yoksa GET table kullanılır.
  */
 session_start();
 require_once __DIR__ . '/../app/bootstrap.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
-$tableNumber = isset($_GET['table']) ? trim((string) $_GET['table']) : (isset($_SESSION['menu_table']) ? trim((string) $_SESSION['menu_table']) : '');
+$tableNumber = '';
+if (isset($_SESSION['menu_table']) && $_SESSION['menu_table'] !== null && $_SESSION['menu_table'] !== '') {
+    $tableNumber = trim((string) $_SESSION['menu_table']);
+} elseif (isset($_GET['table'])) {
+    $tableNumber = trim((string) $_GET['table']);
+}
 if ($tableNumber === '') {
     echo json_encode(['orders' => [], 'table_number' => null]);
     exit;

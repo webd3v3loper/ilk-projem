@@ -25,7 +25,7 @@ if (empty($customerOrderIds)) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0a0a0e">
-    <meta http-equiv="refresh" content="15">
+    <meta http-equiv="refresh" content="8;url=index.php">
     <title>Siparişiniz alındı – <?= htmlspecialchars($siteName) ?></title>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="assets/css/theme.css" rel="stylesheet">
@@ -54,7 +54,7 @@ if (empty($customerOrderIds)) {
         <h1>Siparişiniz alındı</h1>
         <p class="intro">Teşekkür ederiz. Siparişiniz mutfağa iletildi.</p>
         <p class="order-meta">Sipariş no: <strong>#<?= (int)($customerOrderIds[0] ?? 0) ?></strong></p>
-
+        <p class="intro" style="margin-top: 0.5rem; font-size: 0.85rem;">8 saniye içinde menüye yönlendirileceksiniz.</p>
         <a href="index.php" class="menu-link">Menüye dön</a>
     </div>
     </div>

@@ -34,16 +34,36 @@ function formatTable($tableNumber) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0a0a0e">
-    <meta http-equiv="refresh" content="15">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta http-equiv="refresh" content="8">
     <title>Sipariş durumları – Garson</title>
     <link href="assets/css/theme.css" rel="stylesheet">
     <style>
-        body { padding: 1.25rem; background: var(--bg); color: var(--text); }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: max(1.25rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) max(1.25rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+            background: var(--bg);
+            color: var(--text);
+            box-sizing: border-box;
+        }
         .waiter-kitchen-wrap { max-width: 1200px; margin: 0 auto; }
-        .waiter-kitchen-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+        .waiter-kitchen-header {
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+            margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border);
+        }
         .waiter-kitchen-header h1 { font-family: var(--font-serif); font-size: 1.35rem; margin: 0; color: var(--accent); }
         .waiter-kitchen-header .user { font-size: 0.9rem; color: var(--text-muted); }
-        .waiter-kitchen-header .btn-back { display: inline-flex; padding: 0.4rem 0.9rem; background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text-muted); text-decoration: none; font-size: 0.9rem; }
+        .waiter-kitchen-header .btn-back {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-height: 44px; padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: var(--radius-sm);
+            color: var(--text-muted); text-decoration: none; font-size: 0.9rem;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
         .waiter-kitchen-header .btn-back:hover { border-color: var(--accent); color: var(--accent); }
         .subtitle { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.25rem; }
         .columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
@@ -54,7 +74,7 @@ function formatTable($tableNumber) {
         .column.preparing .column-header { color: #64b5f6; }
         .column.ready .column-header { color: #81c784; }
         .column-sub { font-weight: 400; font-size: 0.8rem; color: var(--text-muted); opacity: 0.9; }
-        .column-list { padding: 0.75rem; max-height: 65vh; overflow-y: auto; }
+        .column-list { padding: 0.75rem; max-height: 65vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
         .order-card { background: var(--surface2); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; border: 1px solid rgba(255,255,255,0.04); }
         .order-card:last-child { margin-bottom: 0; }
         .order-card .order-meta { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; }
@@ -63,7 +83,14 @@ function formatTable($tableNumber) {
         .order-card .total { font-weight: 600; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid rgba(255,255,255,0.08); }
         .empty-col { text-align: center; padding: 2rem 1rem; color: var(--text-muted); font-size: 0.9rem; }
         @media (max-width: 768px) {
-            body { padding-left: max(1.25rem, env(safe-area-inset-left)); padding-right: max(1.25rem, env(safe-area-inset-right)); }
+            body { padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+            .waiter-kitchen-header h1 { font-size: 1.2rem; }
+            .column-list { max-height: 50vh; }
+        }
+        @media (max-width: 480px) {
+            body { padding-left: max(0.75rem, env(safe-area-inset-left)); padding-right: max(0.75rem, env(safe-area-inset-right)); }
+            .column-header { padding: 0.85rem 1rem; font-size: 0.9rem; }
+            .order-card { padding: 0.85rem; font-size: 0.9rem; }
         }
     </style>
 </head>
@@ -76,7 +103,7 @@ function formatTable($tableNumber) {
             </div>
             <a href="waiter.php" class="btn-back">← Paneline dön</a>
         </header>
-        <p class="subtitle">Verilen siparişlerin durumunu görüntüleyin · Sayfa 15 saniyede bir yenilenir</p>
+        <p class="subtitle">Verilen siparişlerin durumunu görüntüleyin · Sayfa 8 saniyede bir yenilenir</p>
 
         <div class="columns">
             <div class="column new">

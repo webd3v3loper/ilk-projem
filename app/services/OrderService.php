@@ -17,7 +17,8 @@ class OrderService
     public function recalcOrderTotal(int $orderId): void
     {
         try {
-            $stmt = $this->db->query("SELECT COALESCE(SUM(quantity * unit_price), 0) AS t FROM order_items WHERE order_id = " . (int) $orderId);
+            $stmt = $this->db->prepare("SELECT COALESCE(SUM(quantity * unit_price), 0) AS t FROM order_items WHERE order_id = ?");
+            $stmt->execute([$orderId]);
             $total = (float) $stmt->fetchColumn();
             $up = $this->db->prepare("UPDATE orders SET total = ? WHERE id = ?");
             $up->execute([$total, $orderId]);

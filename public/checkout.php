@@ -285,12 +285,18 @@ $siteName = SITE_NAME;
         <?php else: ?>
         <div class="checkout-sticky">
             <p class="total">Toplam: <?= number_format($cartTotal, 2, ',', '.') ?> ₺</p>
-            <form method="post">
+            <form method="post" id="place-order-form">
                 <input type="hidden" name="place_order" value="1">
-                <button type="submit" class="btn"><?= $fromActiveOrder ? 'Siparişi gönder' : 'Sipariş al' ?></button>
+                <button type="submit" class="btn" id="place-order-btn"><?= $fromActiveOrder ? 'Siparişi gönder' : 'Sipariş al' ?></button>
             </form>
             <a href="index.php" class="back">← Menüye dön</a>
         </div>
+        <script>
+        document.getElementById('place-order-form') && document.getElementById('place-order-form').addEventListener('submit', function() {
+            var btn = document.getElementById('place-order-btn');
+            if (btn) { btn.disabled = true; btn.textContent = 'Gönderiliyor…'; }
+        });
+        </script>
         <?php endif; ?>
     </div>
 </body>

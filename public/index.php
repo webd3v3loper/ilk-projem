@@ -1098,7 +1098,7 @@ $greeting = 'Beyrut Cafe';
         }
         window.refreshSiparisDurum = refreshSiparisDurum;
         refreshSiparisDurum();
-        setInterval(refreshSiparisDurum, 5000);
+        setInterval(refreshSiparisDurum, 4000);
         document.addEventListener('visibilitychange', function() { if (document.visibilityState === 'visible') refreshSiparisDurum(); });
         sdTrigger.addEventListener('click', function() { refreshSiparisDurum(); }, true);
     })();

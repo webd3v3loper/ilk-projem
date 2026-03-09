@@ -1,8 +1,14 @@
 <?php
 /**
- * QR Menü - Admin paneli (sekmeli, dinamik)
+ * QR Menü - Admin paneli (sekmeli, dinamik). Giriş server-side, şifre hash .env'de.
  */
+session_start();
 require_once __DIR__ . '/../app/bootstrap.php';
+
+if (!isset($_SESSION['admin_id'])) {
+    header('Location: admin_login.php', true, 303);
+    exit;
+}
 
 use App\Services\MenuService;
 use App\Services\OrderService;
@@ -652,6 +658,7 @@ $menuUrl = BASE_URL . '/index.php';
         <header class="admin-header">
             <h1><?= htmlspecialchars(SITE_NAME) ?> · Admin</h1>
             <a href="index.php?table=0" target="_blank" class="preview-link">Menüyü önizle ↗</a>
+            <a href="admin_login.php?logout=1" class="preview-link" style="margin-left: 0.5rem;">Çıkış</a>
         </header>
 
         <?php if ($message): ?><div class="alert success"><?= htmlspecialchars($message) ?></div><?php endif; ?>
